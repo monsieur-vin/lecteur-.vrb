@@ -359,6 +359,9 @@ textarea { resize: vertical; }
 
 /* ---------- Pied de page ---------- */
 .site-footer { text-align: center; padding: 2rem 1.4rem 3rem; color: var(--muted); font-size: 0.9rem; }
+.btn--sm { padding: 0.5rem 1rem; font-size: 0.92rem; }
+.install-row { margin-bottom: 1rem; }
+.install-ios { color: var(--ink-soft); font-size: 0.9rem; max-width: 34ch; margin: 0 auto 1rem; }
 .link-btn { background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; }
 .link-btn:hover { color: var(--urgent); }
 

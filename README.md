@@ -50,12 +50,33 @@ python3 -m http.server 8000
 # puis ouvre http://localhost:8000
 ```
 
+## 📱 Installation sur téléphone (PWA)
+
+L'application est une **Progressive Web App** : elle s'installe sur l'écran
+d'accueil comme une vraie appli et **fonctionne hors-ligne** (utile pour un outil
+qu'on veut pouvoir ouvrir à tout moment, même sans réseau).
+
+Elle doit être servie en **HTTPS** (ou `localhost`) pour que l'installation et le
+mode hors-ligne s'activent. Un hébergement statique gratuit (GitHub Pages, Netlify,
+Cloudflare Pages…) suffit.
+
+- **Android / Chrome** : un bouton « Installer l'application » apparaît en bas de
+  page ; sinon, menu ⋮ → « Ajouter à l'écran d'accueil ».
+- **iPhone / Safari** : bouton **Partager** → **« Sur l'écran d'accueil »**.
+
+Les icônes sont générées sans dépendance par `scripts/make-icons.js`
+(`node scripts/make-icons.js`).
+
 ## Structure
 
 ```
-index.html      # structure et contenu
-css/styles.css  # mise en forme (thème clair et sombre, responsive)
-js/app.js       # interactions, stockage local
+index.html               # structure et contenu
+css/styles.css           # mise en forme (thème clair et sombre, responsive)
+js/app.js                # interactions, stockage local, PWA
+manifest.webmanifest     # métadonnées d'installation (PWA)
+service-worker.js        # cache hors-ligne
+icons/                   # icônes de l'application (PNG générés)
+scripts/make-icons.js    # générateur d'icônes (aucune dépendance)
 ```
 
 ## Note sur le contenu

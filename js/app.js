@@ -393,6 +393,53 @@
     window.location.reload();
   });
 
+  /* ---------------- Liens profonds (raccourcis PWA) ---------------- */
+  const validViews = ["accueil", "respirer", "compassion", "raisons", "pas", "securite", "ressources"];
+  function openFromHash() {
+    const h = (window.location.hash || "").replace("#", "");
+    if (validViews.includes(h)) showView(h);
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+
+  /* ---------------- Installation sur téléphone (PWA) ---------------- */
+  let deferredPrompt = null;
+  const installRow = $("#installRow");
+  const installBtn = $("#installBtn");
+  const installIos = $("#installIos");
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+  // Android / Chrome : bouton d'installation natif
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone) installRow.hidden = false;
+  });
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch (e) {}
+    deferredPrompt = null;
+    installRow.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { installRow.hidden = true; });
+
+  // iOS : pas de prompt natif, on affiche la marche à suivre
+  if (isIos && !isStandalone) installIos.hidden = false;
+
+  /* ---------------- Service worker (hors-ligne) ---------------- */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("service-worker.js").catch(() => {
+        /* échec silencieux : l'app reste utilisable en ligne */
+      });
+    });
+  }
+
   /* ---------------- Utilitaire ---------------- */
   function flash(sel, msg) {
     const el = $(sel);
