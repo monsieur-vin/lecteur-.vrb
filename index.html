@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un espace doux pour reprendre goût à la vie, un pas à la fois." />
+  <meta name="theme-color" content="#5b7a8c" />
+  <title>Un pas après l'autre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Bandeau d'urgence, toujours visible -->
+  <div class="crisis-bar" role="region" aria-label="Aide immédiate">
+    <span class="crisis-bar__text">Besoin d'aide maintenant&nbsp;?</span>
+    <a class="crisis-bar__link" href="tel:3114">3114 — Prévention du suicide</a>
+    <a class="crisis-bar__link crisis-bar__link--urgent" href="tel:15">15 — Urgence vitale</a>
+    <button class="crisis-bar__more" id="openCrisis" type="button">Autres numéros</button>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">🌱</span>
+      <span class="brand__name">Un pas après l'autre</span>
+    </div>
+    <nav class="nav" aria-label="Navigation principale">
+      <button class="nav__btn is-active" data-view="accueil">Accueil</button>
+      <button class="nav__btn" data-view="respirer">Respirer</button>
+      <button class="nav__btn" data-view="compassion">Se déculpabiliser</button>
+      <button class="nav__btn" data-view="raisons">Mes raisons</button>
+      <button class="nav__btn" data-view="pas">Petits pas</button>
+      <button class="nav__btn" data-view="securite">Plan de sécurité</button>
+      <button class="nav__btn" data-view="ressources">Ressources</button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">☰</button>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ACCUEIL -->
+    <section class="view is-active" id="view-accueil" aria-labelledby="h-accueil">
+      <div class="hero">
+        <p class="hero__eyebrow">Tu es là. C'est déjà beaucoup.</p>
+        <h1 class="hero__title" id="h-accueil">Bienvenue. <br />Prends ton temps, il n'y a rien à réussir ici.</h1>
+        <p class="hero__lead">
+          Cet espace est à toi. Il ne remplace pas une personne de confiance ni un·e
+          soignant·e, mais il peut t'accompagner dans les moments difficiles comme dans
+          les plus calmes. Rien de ce que tu écris ne quitte cet appareil.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" data-goto="respirer">Je veux m'apaiser maintenant</button>
+          <button class="btn btn--ghost" data-goto="raisons">Me rappeler ce qui compte</button>
+        </div>
+      </div>
+
+      <div class="checkin card">
+        <h2>Comment te sens-tu, là, maintenant&nbsp;?</h2>
+        <p class="muted">Il n'y a pas de mauvaise réponse. Juste un instant pour t'écouter.</p>
+        <div class="mood" id="moodRow" role="group" aria-label="Ton humeur">
+          <button class="mood__btn" data-mood="1" aria-label="Très difficile">😔</button>
+          <button class="mood__btn" data-mood="2" aria-label="Difficile">😟</button>
+          <button class="mood__btn" data-mood="3" aria-label="Neutre">😐</button>
+          <button class="mood__btn" data-mood="4" aria-label="Ça va">🙂</button>
+          <button class="mood__btn" data-mood="5" aria-label="Plutôt bien">😌</button>
+        </div>
+        <p class="checkin__echo" id="moodEcho" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="cards-grid">
+        <button class="tile" data-goto="respirer">
+          <span class="tile__icon" aria-hidden="true">🫧</span>
+          <span class="tile__title">Respirer</span>
+          <span class="tile__desc">Un exercice guidé pour faire baisser la vague.</span>
+        </button>
+        <button class="tile" data-goto="compassion">
+          <span class="tile__icon" aria-hidden="true">🤍</span>
+          <span class="tile__title">Se déculpabiliser</span>
+          <span class="tile__desc">Des mots doux quand la culpabilité pèse trop.</span>
+        </button>
+        <button class="tile" data-goto="pas">
+          <span class="tile__icon" aria-hidden="true">👣</span>
+          <span class="tile__title">Petits pas</span>
+          <span class="tile__desc">Célébrer une toute petite chose accomplie.</span>
+        </button>
+        <button class="tile" data-goto="securite">
+          <span class="tile__icon" aria-hidden="true">🛟</span>
+          <span class="tile__title">Plan de sécurité</span>
+          <span class="tile__desc">Ce qui m'aide, et qui appeler, écrit à l'avance.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RESPIRER -->
+    <section class="view" id="view-respirer" aria-labelledby="h-respirer" hidden>
+      <h1 class="view__title" id="h-respirer">Respirer ensemble</h1>
+      <p class="view__lead">
+        Quand tout va trop vite à l'intérieur, ralentir la respiration aide le corps à
+        comprendre qu'il est en sécurité. Suis simplement le cercle. Si ça devient
+        inconfortable, reviens à ton rythme naturel — tu ne fais rien de mal.
+      </p>
+
+      <div class="breath">
+        <div class="breath__stage">
+          <div class="breath__circle" id="breathCircle">
+            <span class="breath__label" id="breathLabel">Prêt·e&nbsp;?</span>
+          </div>
+        </div>
+        <div class="breath__controls">
+          <label class="field field--inline">
+            <span>Rythme</span>
+            <select id="breathPattern">
+              <option value="478">Apaisant (4-7-8)</option>
+              <option value="4444" selected>Équilibré (carré 4-4-4-4)</option>
+              <option value="55">Doux (5-5)</option>
+            </select>
+          </label>
+          <button class="btn btn--primary" id="breathToggle" type="button">Commencer</button>
+        </div>
+        <p class="breath__count muted" id="breathCount" aria-live="polite"></p>
+      </div>
+
+      <div class="grounding card">
+        <h2>Ou ancre-toi ici, avec tes 5 sens</h2>
+        <p class="muted">Quand l'esprit s'emballe, revenir au présent par le corps.</p>
+        <ul class="grounding__list">
+          <li><strong>5 choses</strong> que tu peux voir autour de toi</li>
+          <li><strong>4 choses</strong> que tu peux toucher</li>
+          <li><strong>3 choses</strong> que tu peux entendre</li>
+          <li><strong>2 choses</strong> que tu peux sentir</li>
+          <li><strong>1 chose</strong> que tu peux goûter</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SE DÉCULPABILISER -->
+    <section class="view" id="view-compassion" aria-labelledby="h-compassion" hidden>
+      <h1 class="view__title" id="h-compassion">Se déculpabiliser, doucement</h1>
+      <p class="view__lead">
+        La souffrance qui t'a amené·e jusqu'ici n'est pas une faute. Elle est le signe
+        que tu as porté quelque chose de trop lourd, souvent seul·e. Avoir tenu jusqu'ici,
+        et être encore là aujourd'hui, ce n'est pas rien.
+      </p>
+
+      <div class="quote-card">
+        <p class="quote-card__text" id="compassionText">Chargement…</p>
+        <button class="btn btn--ghost" id="compassionNext" type="button">Un autre mot doux</button>
+      </div>
+
+      <div class="reframe card">
+        <h2>Transformer une pensée qui accuse</h2>
+        <p class="muted">
+          La culpabilité parle fort. On peut lui répondre avec un peu plus de justesse —
+          comme on le ferait pour quelqu'un qu'on aime.
+        </p>
+        <label class="field">
+          <span>La pensée dure que tu te dis</span>
+          <textarea id="reframeIn" rows="2" placeholder="Ex. : « je suis un poids pour tout le monde »"></textarea>
+        </label>
+        <label class="field">
+          <span>Ce que je dirais à un·e ami·e qui pense ça</span>
+          <textarea id="reframeOut" rows="2" placeholder="Ex. : « tu traverses une tempête, et demander de l'aide n'est pas être un poids »"></textarea>
+        </label>
+        <div class="row">
+          <button class="btn btn--primary" id="reframeSave" type="button">Garder cette réponse</button>
+          <span class="saved-hint" id="reframeHint" aria-live="polite"></span>
+        </div>
+        <ul class="reframe__list" id="reframeList"></ul>
+      </div>
+    </section>
+
+    <!-- MES RAISONS -->
+    <section class="view" id="view-raisons" aria-labelledby="h-raisons" hidden>
+      <h1 class="view__title" id="h-raisons">Mes raisons, mes attaches</h1>
+      <p class="view__lead">
+        Les raisons de rester ne sont pas toujours grandes. Parfois c'est un animal qui
+        t'attend, une saison que tu aimes, une personne, une chanson, un plat.
+        Note-les ici, dans les jours clairs, pour pouvoir les relire dans les jours gris.
+      </p>
+
+      <div class="card">
+        <label class="field">
+          <span>Ajouter une raison, une attache, une petite lumière</span>
+          <div class="row">
+            <input type="text" id="reasonIn" placeholder="Ex. : le café du matin, mon chien Pablo…" />
+            <button class="btn btn--primary" id="reasonAdd" type="button">Ajouter</button>
+          </div>
+        </label>
+        <ul class="reasons" id="reasonsList" aria-live="polite"></ul>
+        <p class="empty" id="reasonsEmpty">Ta liste est encore vide — commence par une toute petite chose, ça suffit.</p>
+      </div>
+
+      <div class="letter card">
+        <h2>Un mot de moi, pour moi, dans les moments durs</h2>
+        <p class="muted">
+          Écris à la personne que tu seras dans une nuit difficile. Que voudrais-tu
+          qu'elle entende&nbsp;?
+        </p>
+        <textarea id="letterIn" rows="6" placeholder="« Si tu lis ça, c'est que ça fait mal en ce moment. Rappelle-toi que… »"></textarea>
+        <div class="row">
+          <button class="btn btn--primary" id="letterSave" type="button">Enregistrer mon mot</button>
+          <span class="saved-hint" id="letterHint" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PETITS PAS -->
+    <section class="view" id="view-pas" aria-labelledby="h-pas" hidden>
+      <h1 class="view__title" id="h-pas">Petits pas</h1>
+      <p class="view__lead">
+        Reprendre goût à la vie ne se décrète pas, ça se ré-apprivoise par petites touches.
+        Se lever, boire un verre d'eau, ouvrir la fenêtre, répondre à un message : ce sont
+        de vraies victoires. Ici, elles comptent.
+      </p>
+
+      <div class="card">
+        <div class="row">
+          <input type="text" id="stepIn" placeholder="Une petite chose que je peux faire aujourd'hui…" />
+          <button class="btn btn--primary" id="stepAdd" type="button">Ajouter</button>
+        </div>
+        <p class="muted step-suggest">
+          Idées&nbsp;: <button class="chip" data-step="Boire un grand verre d'eau">boire de l'eau</button>
+          <button class="chip" data-step="Prendre l'air 5 minutes">prendre l'air</button>
+          <button class="chip" data-step="Envoyer un message à quelqu'un">écrire à quelqu'un</button>
+          <button class="chip" data-step="Prendre une douche">une douche</button>
+          <button class="chip" data-step="Manger quelque chose">manger un peu</button>
+        </p>
+        <ul class="steps" id="stepsList" aria-live="polite"></ul>
+      </div>
+
+      <div class="streak card" id="streakCard" hidden>
+        <p class="streak__text" id="streakText"></p>
+      </div>
+    </section>
+
+    <!-- PLAN DE SÉCURITÉ -->
+    <section class="view" id="view-securite" aria-labelledby="h-securite" hidden>
+      <h1 class="view__title" id="h-securite">Mon plan de sécurité</h1>
+      <p class="view__lead">
+        Un plan de sécurité, c'est un filet préparé à l'avance, quand l'esprit est un peu
+        plus clair, pour les moments où il ne l'est plus. Remplis ce que tu peux — même
+        incomplet, il t'aidera. Idéalement, construis-le aussi avec un·e soignant·e.
+      </p>
+
+      <form class="safety" id="safetyForm">
+        <label class="field">
+          <span>1. Mes signaux d'alerte (ce que je ressens quand ça se dégrade)</span>
+          <textarea data-safety="warning" rows="2" placeholder="Ex. : je m'isole, je ne dors plus, je rumine la nuit…"></textarea>
+        </label>
+        <label class="field">
+          <span>2. Ce qui m'apaise et que je peux faire seul·e</span>
+          <textarea data-safety="soothe" rows="2" placeholder="Ex. : respirer, musique douce, marcher, une douche chaude…"></textarea>
+        </label>
+        <label class="field">
+          <span>3. Les personnes et lieux qui me font du bien</span>
+          <textarea data-safety="people" rows="2" placeholder="Ex. : appeler ma sœur, le parc près de chez moi…"></textarea>
+        </label>
+        <label class="field">
+          <span>4. Qui je peux appeler en cas de crise (proches)</span>
+          <textarea data-safety="contacts" rows="2" placeholder="Nom et numéro d'une ou deux personnes de confiance"></textarea>
+        </label>
+        <label class="field">
+          <span>5. Les professionnel·les et lignes d'aide</span>
+          <textarea data-safety="pros" rows="2" placeholder="Ex. : 3114, mon médecin, mon/ma psy…">3114 — Prévention du suicide (24h/24) · 15 — SAMU urgence</textarea>
+        </label>
+        <label class="field">
+          <span>6. Rendre mon environnement plus sûr</span>
+          <textarea data-safety="env" rows="2" placeholder="Ex. : confier les moyens dangereux à un proche, ne pas rester seul·e ce soir…"></textarea>
+        </label>
+        <div class="row">
+          <button class="btn btn--primary" type="submit">Enregistrer mon plan</button>
+          <button class="btn btn--ghost" id="safetyPrint" type="button">Imprimer / PDF</button>
+          <span class="saved-hint" id="safetyHint" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- RESSOURCES -->
+    <section class="view" id="view-ressources" aria-labelledby="h-ressources" hidden>
+      <h1 class="view__title" id="h-ressources">Trouver de l'aide, humaine et professionnelle</h1>
+      <p class="view__lead">
+        Cette application est un soutien, pas un traitement. La souffrance qui mène à un
+        geste suicidaire se soigne, et tu mérites d'être accompagné·e par des personnes
+        formées pour ça. Parler à quelqu'un n'est pas un aveu de faiblesse — c'est un acte
+        de courage et de soin envers toi.
+      </p>
+
+      <div class="res-grid">
+        <div class="res-card res-card--urgent">
+          <h2>En urgence, tout de suite</h2>
+          <ul>
+            <li><a href="tel:3114"><strong>3114</strong></a> — Numéro national de prévention du suicide. Gratuit, confidentiel, 24h/24, 7j/7.</li>
+            <li><a href="tel:15"><strong>15</strong></a> — SAMU, urgence vitale.</li>
+            <li><a href="tel:112"><strong>112</strong></a> — Numéro d'urgence européen.</li>
+            <li><a href="tel:114"><strong>114</strong></a> — Urgences par SMS (personnes sourdes/malentendantes).</li>
+          </ul>
+        </div>
+        <div class="res-card">
+          <h2>Écoute et soutien</h2>
+          <ul>
+            <li><a href="tel:0972394050"><strong>SOS Amitié</strong> — 09 72 39 40 50</a>, 24h/24.</li>
+            <li><strong>Fil Santé Jeunes</strong> — 0 800 235 236 (pour les jeunes, gratuit).</li>
+            <li><strong>SOS Suicide Phénix</strong> — 01 40 44 46 45.</li>
+          </ul>
+        </div>
+        <div class="res-card">
+          <h2>Après une tentative</h2>
+          <ul>
+            <li>Le dispositif <strong>VigilanS</strong> recontacte les personnes après une tentative de suicide — demande à l'équipe qui t'a soigné·e si tu y es inscrit·e.</li>
+            <li>Ton <strong>médecin traitant</strong> peut t'orienter vers un·e psychologue ou psychiatre et coordonner ton suivi.</li>
+            <li>Un <strong>CMP</strong> (Centre médico-psychologique) près de chez toi propose un suivi gratuit.</li>
+          </ul>
+        </div>
+        <div class="res-card">
+          <h2>Se souvenir</h2>
+          <p>
+            Ce que tu ressens aujourd'hui n'est pas définitif, même si ça en a l'air. Les
+            états de crise s'apaisent. Beaucoup de personnes qui ont traversé ce que tu vis
+            aujourd'hui sont heureuses, plus tard, d'être encore là. Laisse-toi le temps de
+            le découvrir.
+          </p>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Numéros valables en France. Si tu es ailleurs, cherche « ligne prévention suicide »
+        + ton pays, ou compose ton numéro d'urgence local. En cas de danger immédiat,
+        contacte les secours sans attendre.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Fait avec soin. Tes données restent sur ton appareil.
+      <button class="link-btn" id="clearData" type="button">Effacer mes données</button>
+    </p>
+  </footer>
+
+  <!-- Modale ressources d'urgence -->
+  <div class="modal" id="crisisModal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="crisisTitle">
+      <button class="modal__close" data-close-modal aria-label="Fermer">✕</button>
+      <h2 id="crisisTitle">Tu n'es pas seul·e</h2>
+      <p>Si tu penses à te faire du mal en ce moment, parle à quelqu'un tout de suite&nbsp;:</p>
+      <ul class="modal__list">
+        <li><a href="tel:3114"><strong>3114</strong></a> — Prévention du suicide, 24h/24, gratuit</li>
+        <li><a href="tel:15"><strong>15</strong></a> — SAMU (urgence vitale)</li>
+        <li><a href="tel:112"><strong>112</strong></a> — Urgence européenne</li>
+        <li><a href="tel:0972394050"><strong>09 72 39 40 50</strong></a> — SOS Amitié</li>
+      </ul>
+      <p class="muted">Si tu es en danger immédiat, appelle le 15 ou le 112.</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
